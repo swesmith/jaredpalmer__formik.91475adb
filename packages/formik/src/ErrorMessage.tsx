@@ -25,9 +25,9 @@ class ErrorMessageImpl extends React.Component<
         getIn(props.formik.touched, this.props.name) ||
       Object.keys(this.props).length !== Object.keys(props).length
     ) {
-      return true;
-    } else {
       return false;
+    } else {
+      return true;
     }
   }
 
