@@ -1134,8 +1134,7 @@ function arrayMerge(target: any[], source: any[], options: any): any[] {
         ? deepmerge(Array.isArray(e) ? [] : {}, e, options)
         : e;
     } else if (options.isMergeableObject(e)) {
-      destination[i] = deepmerge(target[i], e, options);
-    } else if (target.indexOf(e) === -1) {
+          } else if (target.indexOf(e) === -1) {
       destination.push(e);
     }
   });
