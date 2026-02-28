@@ -153,9 +153,7 @@ class FastFieldInner<Values = {}, Props = {}> extends React.Component<
       return (render as any)(bag);
     }
 
-    if (isFunction(children)) {
-      return (children as (props: FastFieldProps<any>) => React.ReactNode)(bag);
-    }
+  
 
     if (component) {
       // This behavior is backwards compat with earlier Formik 0.9 to 1.x
