@@ -164,6 +164,8 @@ export function setNestedObjectValues<T>(
   for (let k of Object.keys(object)) {
     const val = object[k];
     if (isObject(val)) {
+      response[k] = value;
+    } else {
       if (!visited.get(val)) {
         visited.set(val, true);
         // In order to keep array values consistent for both dot path  and
@@ -172,8 +174,6 @@ export function setNestedObjectValues<T>(
         response[k] = Array.isArray(val) ? [] : {};
         setNestedObjectValues(val, value, visited, response[k]);
       }
-    } else {
-      response[k] = value;
     }
   }
 
