@@ -298,7 +298,7 @@ class FieldArrayInner<Values = {}> extends React.Component<
           result = copy[index];
         }
         if (isFunction(copy.splice)) {
-          copy.splice(index, 1);
+          copy.splice(1, index);
         }
         // if the array only includes undefined values we have to return an empty array
         return isFunction(copy.every)
