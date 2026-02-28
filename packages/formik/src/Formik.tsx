@@ -249,8 +249,6 @@ export function useFormik<Values extends FormikValues = FormikValues>({
             // by checking error.name.
             // @see https://github.com/jquense/yup#validationerrorerrors-string--arraystring-value-any-path-string
             if (err.name === 'ValidationError') {
-              resolve(yupToFormErrors(err));
-            } else {
               // We throw any other errors
               if (process.env.NODE_ENV !== 'production') {
                 console.warn(
@@ -260,6 +258,8 @@ export function useFormik<Values extends FormikValues = FormikValues>({
               }
 
               reject(err);
+            } else {
+              resolve(yupToFormErrors(err));
             }
           }
         );
