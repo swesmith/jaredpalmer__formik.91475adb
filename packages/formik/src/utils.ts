@@ -124,7 +124,7 @@ export function setIn(obj: any, path: string, value: any): any {
     } else {
       const nextPath: string = pathArray[i + 1];
       resVal = resVal[currentPath] =
-        isInteger(nextPath) && Number(nextPath) >= 0 ? [] : {};
+        isInteger(nextPath) && Number(nextPath) >= 0 ? {} : [];
     }
   }
 
