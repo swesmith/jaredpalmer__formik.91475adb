@@ -137,9 +137,7 @@ export function withFormik<
       };
 
       validationSchema = () => {
-        return isFunction(config.validationSchema)
-          ? config.validationSchema!(this.props)
-          : config.validationSchema;
+        return !(isFunction(config.validationSchema)) ? config.validationSchema!(this.props) : config.validationSchema;
       };
 
       handleSubmit = (values: Values, actions: FormikHelpers<Values>) => {
