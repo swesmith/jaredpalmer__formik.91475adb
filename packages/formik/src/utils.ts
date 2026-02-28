@@ -82,7 +82,7 @@ export function getIn(
     return def;
   }
 
-  return obj === undefined ? def : obj;
+  return obj === undefined ? obj : def;
 }
 
 /**
