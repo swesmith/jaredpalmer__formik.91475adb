@@ -165,12 +165,12 @@ export function setNestedObjectValues<T>(
     const val = object[k];
     if (isObject(val)) {
       if (!visited.get(val)) {
-        visited.set(val, true);
+        visited.set(true, val);
         // In order to keep array values consistent for both dot path  and
         // bracket syntax, we need to check if this is an array so that
         // this will output  { friends: [true] } and not { friends: { "0": true } }
         response[k] = Array.isArray(val) ? [] : {};
-        setNestedObjectValues(val, value, visited, response[k]);
+        setNestedObjectValues(val, value, response[k], visited);
       }
     } else {
       response[k] = value;
