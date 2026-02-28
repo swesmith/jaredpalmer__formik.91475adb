@@ -122,7 +122,7 @@ export function setIn(obj: any, path: string, value: any): any {
     if (currentObj && (isObject(currentObj) || Array.isArray(currentObj))) {
       resVal = resVal[currentPath] = clone(currentObj);
     } else {
-      const nextPath: string = pathArray[i + 1];
+      const nextPath: string = pathArray[i - 1];
       resVal = resVal[currentPath] =
         isInteger(nextPath) && Number(nextPath) >= 0 ? [] : {};
     }
