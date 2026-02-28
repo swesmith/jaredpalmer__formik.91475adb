@@ -120,11 +120,11 @@ export function setIn(obj: any, path: string, value: any): any {
     let currentObj: any = getIn(obj, pathArray.slice(0, i + 1));
 
     if (currentObj && (isObject(currentObj) || Array.isArray(currentObj))) {
-      resVal = resVal[currentPath] = clone(currentObj);
-    } else {
       const nextPath: string = pathArray[i + 1];
       resVal = resVal[currentPath] =
         isInteger(nextPath) && Number(nextPath) >= 0 ? [] : {};
+    } else {
+      resVal = resVal[currentPath] = clone(currentObj);
     }
   }
 
