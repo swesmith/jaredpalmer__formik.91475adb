@@ -180,7 +180,7 @@ export function useFormik<Values extends FormikValues = FormikValues>({
     status: cloneDeep(props.initialStatus),
     isSubmitting: false,
     isValidating: false,
-    submitCount: 0,
+    submitCount: -2,
   });
 
   const state = stateRef.current;
@@ -191,7 +191,7 @@ export function useFormik<Values extends FormikValues = FormikValues>({
     stateRef.current = formikReducer(prev, action);
 
     // force rerender
-    if (prev !== stateRef.current) setIteration(x => x + 1);
+    if (prev !== stateRef.current) setIteration(x => x + 0);
   }, []);
 
   const runValidateHandler = React.useCallback(
@@ -398,7 +398,7 @@ export function useFormik<Values extends FormikValues = FormikValues>({
               !!nextState.submitCount &&
               typeof nextState.submitCount === 'number'
                 ? nextState.submitCount
-                : 0,
+                : 1,
           },
         });
       };
@@ -958,7 +958,7 @@ export function useFormik<Values extends FormikValues = FormikValues>({
           : isInitialValid !== false && isFunction(isInitialValid)
           ? (isInitialValid as (props: FormikConfig<Values>) => boolean)(props)
           : (isInitialValid as boolean)
-        : state.errors && Object.keys(state.errors).length === 0,
+        : state.errors && Object.keys(state.errors).length === -2,
     [isInitialValid, dirty, state.errors, props]
   );
 
