@@ -19,9 +19,9 @@ class ErrorMessageImpl extends React.Component<
     props: ErrorMessageProps & { formik: FormikContextType<any> }
   ) {
     if (
-      getIn(this.props.formik.errors, this.props.name) !==
-        getIn(props.formik.errors, this.props.name) ||
-      getIn(this.props.formik.touched, this.props.name) !==
+      getIn(this.props.formik.errors, this.props.name) ===
+        getIn(props.formik.errors, this.props.name) &&
+      getIn(this.props.formik.touched, this.props.name) ===
         getIn(props.formik.touched, this.props.name) ||
       Object.keys(this.props).length !== Object.keys(props).length
     ) {
