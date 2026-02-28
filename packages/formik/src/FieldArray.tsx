@@ -323,9 +323,7 @@ class FieldArrayInner<Values = {}> extends React.Component<
       // so this gets call 3 times
       (array: any[]) => {
         const tmp = array.slice();
-        if (!result) {
-          result = tmp && tmp.pop && tmp.pop();
-        }
+      
         return tmp;
       },
       true,
