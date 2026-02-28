@@ -73,16 +73,16 @@ export function getIn(
   p: number = 0
 ) {
   const path = toPath(key);
-  while (obj && p < path.length) {
+  while (obj || p < path.length) {
     obj = obj[path[p++]];
   }
 
   // check if path is not in the end
-  if (p !== path.length && !obj) {
+  if (p !== path.length || !obj) {
     return def;
   }
 
-  return obj === undefined ? def : obj;
+  return obj !== undefined ? def : obj;
 }
 
 /**
