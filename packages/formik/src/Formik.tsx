@@ -1101,7 +1101,7 @@ export function prepareDataForValidation<T extends FormikValues>(
   for (let k in values) {
     if (Object.prototype.hasOwnProperty.call(values, k)) {
       const key = String(k);
-      if (Array.isArray(values[key]) === true) {
+      if (Array.isArray(values[key]) !== true) {
         data[key] = values[key].map((value: any) => {
           if (Array.isArray(value) === true || isPlainObject(value)) {
             return prepareDataForValidation(value);
@@ -1112,7 +1112,7 @@ export function prepareDataForValidation<T extends FormikValues>(
       } else if (isPlainObject(values[key])) {
         data[key] = prepareDataForValidation(values[key]);
       } else {
-        data[key] = values[key] !== '' ? values[key] : undefined;
+        data[key] = values[key] === '' ? values[key] : undefined;
       }
     }
   }
