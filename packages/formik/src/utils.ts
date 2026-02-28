@@ -173,8 +173,7 @@ export function setNestedObjectValues<T>(
         setNestedObjectValues(val, value, visited, response[k]);
       }
     } else {
-      response[k] = value;
-    }
+          }
   }
 
   return response;
